@@ -8,6 +8,8 @@ class Cgreen < Formula
 
   depends_on "cmake" => :build
 
+  uses_from_macos "libxml2"
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCGREEN_WITH_UNIT_TESTS=OFF", *std_cmake_args
     system "cmake", "--build", "build"
