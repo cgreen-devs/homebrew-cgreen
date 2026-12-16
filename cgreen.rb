@@ -10,6 +10,8 @@ class Cgreen < Formula
 
   uses_from_macos "libxml2"
 
+  deny_network_access!
+
   def install
     system "cmake", "-S", ".", "-B", "build", "-DCGREEN_WITH_UNIT_TESTS=OFF", *std_cmake_args
     system "cmake", "--build", "build"
